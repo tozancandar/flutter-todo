@@ -19,4 +19,9 @@ class TodoProvider extends ChangeNotifier {
     _todos.insert(0, newTodo);
     notifyListeners();
   }
+
+  void deleteTodo(int id) {
+    _todos.removeWhere((todo) => todo.id == id);
+    notifyListeners();
+  }
 }

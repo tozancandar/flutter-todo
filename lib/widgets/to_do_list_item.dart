@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:to_to_app/models/todo.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:to_to_app/porviders/todo_provider.dart';
 
 class ToDoListItem extends StatelessWidget {
   const ToDoListItem({super.key, required this.item});
@@ -46,23 +49,40 @@ class ToDoListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Slidable(
       key: Key(item.id.toString()),
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-      decoration: _boxDecoration,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      endActionPane: ActionPane(
+        motion: const ScrollMotion(),
+        extentRatio: 0.25,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(item.title, style: _titleTextStyle),
-              Text(_formatDate(item.creationDate), style: _dateTextStyle),
-            ],
+          SlidableAction(
+            onPressed: (context) {
+              context.read<TodoProvider>().deleteTodo(item.id);
+            },
+            backgroundColor: Colors.red,
+            foregroundColor: Colors.white,
+            icon: Icons.delete,
+            label: 'Sil',
           ),
-          const SizedBox(height: 10),
-          Text(item.description, style: _descriptionTextStyle),
         ],
+      ),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        decoration: _boxDecoration,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(item.title, style: _titleTextStyle),
+                Text(_formatDate(item.creationDate), style: _dateTextStyle),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(item.description, style: _descriptionTextStyle),
+          ],
+        ),
       ),
     );
   }
